@@ -1,0 +1,7 @@
+**/target/
+**/uploads/
+**/hostel-uploads/
+**/.env
+**/*.log
+.idea/
+.vscode/

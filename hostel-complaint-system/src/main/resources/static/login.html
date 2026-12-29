@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - Hostel Complaint Management System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23168C91'/%3E%3Cpath d='M8 24V12l8-5 8 5v12h-5v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css?v=8" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hx-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="auth">
+  <section class="ab">
+    <div class="logo"><i class="fa-solid fa-building-user"></i>Hostel Complaint Management System</div>
+    <div>
+      <h1>Every hostel complaint, tracked until it's fixed.</h1>
+      <p class="lead">Students report a problem. The warden assigns it. Maintenance staff fix it and update the status, so nobody has to ask twice.</p>
+    </div>
+    <ol class="how">
+      <li><i class="fa-solid fa-pen-to-square"></i><div><b>Students report</b><small>Choose a category and describe the problem.</small></div></li>
+      <li><i class="fa-solid fa-user-shield"></i><div><b>Warden assigns</b><small>Sets the priority and picks the right staff member.</small></div></li>
+      <li><i class="fa-solid fa-screwdriver-wrench"></i><div><b>Staff resolve</b><small>Updates progress until the complaint is closed.</small></div></li>
+    </ol>
+    <small class="ft">BEC Bagalkote, ISE mini project (BISA531P)</small>
+  </section>
+
+  <section class="aa"><div class="af">
+    <a href="/" class="d mb-3"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+    <h2 id="ttl">Welcome back</h2>
+    <p class="mu" id="sub">Sign in to report or manage hostel complaints.</p>
+    <div class="seg"><button type="button" class="on" id="tL">Sign in</button><button type="button" id="tR">Create account</button></div>
+    <div id="msg" class="msg" role="alert" hidden></div>
+
+    <form id="lf">
+      <label class="l" for="lE">Email</label><input id="lE" type="email" class="in" autocomplete="username" required>
+      <label class="l" for="lP">Password</label>
+      <div class="pw"><input id="lP" type="password" class="in" autocomplete="current-password" required><button type="button" class="eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+      <button class="btn-x w-100 mt-4" id="lB">Sign in</button>
+    </form>
+
+    <form id="rf" hidden>
+      <label class="l" for="rRole">Account type</label>
+      <select id="rRole" class="in" required>
+        <option value="STUDENT">Student</option>
+        <option value="ADMIN">Warden</option>
+        <option value="STAFF">Maintenance Staff</option>
+      </select>
+      <label class="l" for="rN">Full name</label><input id="rN" class="in" autocomplete="name" required>
+      <div id="studentFields" class="row g-2"><div class="col-7"><label class="l" for="rU">USN</label><input id="rU" class="in" placeholder="2BA24IS040" maxlength="10" pattern="2BA2[3-6][A-Z]{2}[0-9]{3}" title="2BA, then 23 to 26, two letters and three digits, e.g. 2BA24IS040"></div>
+      <div class="col-5"><label class="l" for="rR">Room</label><input id="rR" class="in" placeholder="A-101"></div></div>
+      <div id="staffFields" hidden><label class="l" for="rSpec">Designation</label><select id="rSpec" class="in"><option value="Electrician">Electrician (Electricity)</option><option value="Plumber">Plumber (Water Supply)</option><option value="Mess Supervisor">Mess Supervisor (Food)</option><option value="Housekeeping">Housekeeping (Cleanliness)</option><option value="Network Technician">Network Technician (Wi-Fi)</option><option value="Carpenter">Carpenter (Furniture)</option><option value="Maintenance Technician">Maintenance Technician (Room Maintenance)</option><option value="General Maintenance">General Maintenance (Other)</option></select></div>
+      <label class="l" for="rE">Email</label><input id="rE" type="email" class="in" autocomplete="email" required>
+      <label class="l" for="rP">Password</label>
+      <div class="pw"><input id="rP" type="password" class="in" minlength="6" placeholder="At least 6 characters" required><button type="button" class="eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+      <button class="btn-x w-100 mt-4" id="rB">Create account</button>
+    </form>
+  </div></section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+function show(login) {
+  $('#lf').hidden = !login; $('#rf').hidden = login; $('#msg').hidden = true;
+  $('#tL').classList.toggle('on', login); $('#tR').classList.toggle('on', !login);
+  $('#ttl').textContent = login ? 'Welcome back' : 'Create your account';
+  $('#sub').textContent = login ? 'Use your registered email and password to open your dashboard.' : 'Create a Student, Warden or Maintenance Staff account with your name, email and password.';
+}
+function msg(t, ok) { const m = $('#msg'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); m.hidden = false; if (!ok) { m.classList.add('shake'); setTimeout(() => m.classList.remove('shake'), 400); } }
+async function post(url, body) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Something went wrong');
+  return d;
+}
+async function busy(btn, label, fn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = label;
+  try { await fn(); } catch (e) { msg(e.message, false); } finally { btn.disabled = false; btn.textContent = old; }
+}
+$('#tL').onclick = () => show(true); $('#tR').onclick = () => show(false);
+function updateRoleFields() { const role = $('#rRole').value; $('#studentFields').hidden = role !== 'STUDENT'; $('#rU').required = role === 'STUDENT'; $('#staffFields').hidden = role !== 'STAFF'; }
+$('#rU').oninput = e => { e.target.value = e.target.value.toUpperCase(); };
+$('#rRole').onchange = updateRoleFields; updateRoleFields();
+document.querySelectorAll('.eye').forEach(b => b.onclick = () => { const i = b.previousElementSibling, h = i.type === 'password'; i.type = h ? 'text' : 'password'; b.firstElementChild.className = h ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'; });
+$('#lf').onsubmit = e => { e.preventDefault(); busy($('#lB'), 'Signing in...', async () => { await post('/api/auth/login', { email: $('#lE').value, password: $('#lP').value }); location.href = 'dashboard.html'; }); };
+$('#rf').onsubmit = e => { e.preventDefault(); busy($('#rB'), 'Creating...', async () => {
+  const d = await post('/api/auth/register', { role: $('#rRole').value, name: $('#rN').value, usn: $('#rU').value, roomNo: $('#rR').value, specialization: $('#rSpec').value, email: $('#rE').value, password: $('#rP').value });
+  show(true); $('#lE').value = $('#rE').value; $('#lP').focus(); msg(d.message + ' Sign in to open your role dashboard.', true); }); };
+// Links from the homepage: ?register opens sign-up, ?role= labels the form
+const q = new URLSearchParams(location.search), role = q.get('role');
+if (role && ['student', 'warden', 'staff'].includes(role)) { $('#ttl').textContent = role[0].toUpperCase() + role.slice(1) + ' sign in'; $('#rRole').value = { student: 'STUDENT', warden: 'ADMIN', staff: 'STAFF' }[role]; updateRoleFields(); }
+if (q.has('register')) show(false);
+</script>
+</body>
+</html>

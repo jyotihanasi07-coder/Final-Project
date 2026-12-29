@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostelCare | Hostel Complaint Management System</title>
+<link rel="icon" href="images/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/homepage.css?v=9" rel="stylesheet">
+</head>
+<body>
+<nav data-bs-theme="dark" class="navbar navbar-expand-lg sticky-top"><div class="container">
+<a class="brand" href="#home"><span><i class="fa-solid fa-building-user" aria-hidden="true"></i></span>HostelCare</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav mx-auto"><li class="nav-item"><a class="nav-link" href="#home">Home</a></li><li class="nav-item"><a class="nav-link" href="#features">Features</a></li><li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li><li class="nav-item"><a class="nav-link" href="#about">About</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li></ul>
+<a class="btn-h line me-2" href="login.html">Login</a><a class="btn-h" href="login.html?register">Get Started</a></div>
+</div></nav>
+<main>
+<section id="home" class="hero"><div class="container"><div class="row justify-content-center text-center">
+<div class="col-lg-9"><h1>A Better Hostel Experience Starts With Better Communication.</h1>
+<p class="lead">Report hostel issues, track complaints in real time, and stay connected with hostel management through one simple platform.</p>
+<a class="btn-h me-2 mb-2" href="login.html?role=student">Submit a Complaint</a><a class="btn-h line mb-2" href="#features">Explore Features</a></div></div></div></section>
+<section class="pt-5"><div class="container"><div class="row g-3"><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><h3>Easy Complaint Registration</h3><p>Pick a category, describe it, add a photo.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><h3>Real-Time Complaint Tracking</h3><p>See which stage your complaint has reached.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-eye" aria-hidden="true"></i><h3>Transparent Complaint Updates</h3><p>History and staff remarks stay visible.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><h3>Centralized Management</h3><p>Every complaint in one place.</p></article></div></div></div></section>
+<section id="features"><div class="container"><h2>Features</h2><div class="row g-3"><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><h3>Easy Complaint Registration</h3><p>A short form with category, description and photo.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-route" aria-hidden="true"></i><h3>Real-Time Complaint Tracking</h3><p>A four-stage tracker from pending to resolved.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-bell" aria-hidden="true"></i><h3>Complaint Status Updates</h3><p>Staff record progress and resolution remarks.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><h3>Student Dashboard</h3><p>Raise complaints and view your history.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><h3>Warden Dashboard</h3><p>Prioritise, assign and monitor complaints.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><h3>Staff Dashboard</h3><p>See assigned tasks and close them.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-tags" aria-hidden="true"></i><h3>Complaint Categorization</h3><p>Electricity, water, food, Wi-Fi, furniture and more.</p></article></div><div class="col-sm-6 col-lg-3"><article class="box"><i class="fa-solid fa-lock" aria-hidden="true"></i><h3>Secure Authentication</h3><p>Spring Security, hashed passwords, role-based access.</p></article></div></div></div></section>
+<section id="how" class="tint"><div class="container"><h2>How It Works</h2><ol class="steps"><li><h3>Student logs in</h3><p>Sign in with your registered email.</p></li><li><h3>Submits a complaint</h3><p>Choose a category and describe the problem.</p></li><li><h3>Warden assigns it</h3><p>The warden sets priority and picks a staff member.</p></li><li><h3>Staff resolve it</h3><p>Staff fix the issue and update the status.</p></li></ol></div></section>
+<section id="roles"><div class="container"><h2>Built for three roles</h2><div class="row g-4"><div class="col-md-4"><article class="box d-flex flex-column"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><h3>Student</h3><ul><li>Register complaints</li><li>Upload complaint images</li><li>Track complaint status</li><li>View complaint history</li></ul><a class="btn-h line mt-auto" href="login.html?role=student">Student login</a></article></div><div class="col-md-4"><article class="box d-flex flex-column"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><h3>Warden</h3><ul><li>View complaints</li><li>Assign complaints to staff</li><li>Monitor complaint progress</li><li>Manage student complaints</li></ul><a class="btn-h line mt-auto" href="login.html?role=warden">Warden login</a></article></div><div class="col-md-4"><article class="box d-flex flex-column"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><h3>Staff</h3><ul><li>View assigned complaints</li><li>Update complaint status</li><li>Add resolution remarks</li><li>Complete assigned tasks</li></ul><a class="btn-h line mt-auto" href="login.html?role=staff">Staff login</a></article></div></div></div></section>
+<section id="about" class="tint"><div class="container narrow"><h2>About HostelCare</h2>
+<p>Hostel problems are often reported by word of mouth or in a paper register, where they are easy to forget. HostelCare gives every complaint a record, an owner and a status.</p>
+<p>Students know their issue was received, wardens can see what is still open, and staff know what is assigned to them. That improves communication, transparency and accountability, and helps keep the hostel well maintained.</p></div></section>
+<section id="contact"><div class="container"><h2>Contact</h2><div class="row g-3">
+<div class="col-md-4"><article class="box"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h3>Address</h3><p>[Hostel name and address]</p></article></div><div class="col-md-4"><article class="box"><i class="fa-solid fa-phone" aria-hidden="true"></i><h3>Phone</h3><p>[Hostel office number]</p></article></div><div class="col-md-4"><article class="box"><i class="fa-solid fa-envelope" aria-hidden="true"></i><h3>Email</h3><p>[hostel office email]</p></article></div>
+</div></div></section>
+</main>
+<footer><div class="container"><div class="row g-4">
+<div class="col-md-5"><a class="brand" href="#home"><span><i class="fa-solid fa-building-user" aria-hidden="true"></i></span>HostelCare</a><p>A simple way to report, assign and resolve hostel complaints.</p></div>
+<div class="col-4 col-md-2"><h4>Quick links</h4><a href="#home">Home</a><a href="#how">How It Works</a><a href="#about">About</a><a href="login.html">Login</a></div>
+<div class="col-4 col-md-3"><h4>Features</h4><a href="#features">Complaint tracking</a><a href="#roles">Dashboards</a></div>
+<div class="col-4 col-md-2"><h4>Contact</h4><a href="#contact">Hostel office</a></div>
+</div><p class="copy">&copy; <span id="yr">2026</span> HostelCare. BEC Bagalkote, ISE mini project (BISA531P).</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/homepage.js?v=9"></script>
+</body>
+</html>
